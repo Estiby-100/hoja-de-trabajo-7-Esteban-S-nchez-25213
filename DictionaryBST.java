@@ -10,8 +10,7 @@ public class DictionaryBST extends BST<ComparableAssociation<String, String>> {
         super();
     }
 
-    // Precondición: filename es un archivo válido con formato (english, spanish)
-    // Postcondición: todas las asociaciones del archivo insertadas en el BST
+    
     public void loadDictionary(String filename) throws IOException {
         BufferedReader reader = new BufferedReader(new FileReader(filename));
         String line;
@@ -32,8 +31,7 @@ public class DictionaryBST extends BST<ComparableAssociation<String, String>> {
         reader.close();
     }
 
-    // Precondición: word no es null
-    // Postcondición: retorna traducción en español o null si no existe
+    
     public String translate(String word) {
         ComparableAssociation<String, String> key =
             new ComparableAssociation<>(word.toLowerCase(), null);
@@ -42,7 +40,7 @@ public class DictionaryBST extends BST<ComparableAssociation<String, String>> {
         return null;
     }
 
-    // Postcondición: imprime todas las asociaciones ordenadas por inglés
+    
     public void printInOrder() {
         printInOrder(root);
         System.out.println();

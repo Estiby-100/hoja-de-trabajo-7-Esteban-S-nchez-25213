@@ -9,8 +9,7 @@ public class BST<E extends Comparable<E>> {
         root = new BinaryTree<>();
     }
 
-    // Precondición: node no es null
-    // Postcondición: retorna el nodo con el valor o el último nodo visitado
+    
     protected BinaryTree<E> locate(BinaryTree<E> node, E value) {
         if (node.isEmpty()) return node;
 
@@ -27,8 +26,7 @@ public class BST<E extends Comparable<E>> {
         }
     }
 
-    // Precondición: value no es null
-    // Postcondición: value insertado en su posición correcta en el BST
+    
     public void insert(E value) {
         if (root.isEmpty()) {
             root.setValue(value);
@@ -38,7 +36,7 @@ public class BST<E extends Comparable<E>> {
         BinaryTree<E> target = locate(root, value);
         int cmp = value.compareTo(target.getValue());
 
-        if (cmp == 0) return; // duplicado
+        if (cmp == 0) return; 
 
         BinaryTree<E> newNode = new BinaryTree<>(value);
         if (cmp < 0) {
@@ -48,8 +46,7 @@ public class BST<E extends Comparable<E>> {
         }
     }
 
-    // Precondición: value no es null
-    // Postcondición: retorna el nodo si existe, null si no
+    
     public BinaryTree<E> search(E value) {
         if (root.isEmpty()) return null;
         BinaryTree<E> result = locate(root, value);
@@ -58,7 +55,7 @@ public class BST<E extends Comparable<E>> {
         return null;
     }
 
-    // Recorrido in-order
+    
     public void inOrder(BinaryTree<E> node) {
         if (node == null || node.isEmpty()) return;
         inOrder(node.getLeft());
